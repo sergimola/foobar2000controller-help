@@ -130,7 +130,7 @@
 
       <header>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated: November 10, 2026</p>
+        <p class="updated">Last updated: November 28, 2026</p>
         <p>
           This policy explains how information is handled when you use foobar2000 controller,
           an Android app that controls foobar2000 on your own computer. The app does not play
@@ -151,37 +151,74 @@
         <section>
           <h2>Connection to your computer</h2>
           <p>
-            The app uses the address and port you enter to connect to the Beefweb component on
-            your computer, control the player, check its status, and display library
-            information. This communication takes place directly between your device and the
-            configured computer; it does not pass through a server operated by the developer.
+            When you choose to discover a server, the app scans your local network for the
+            Beefweb component. It uses the address and port you select or enter to control
+            foobar2000, check its status, and display library information. This communication is
+            with your configured computer, not a server operated by the developer. The app does
+            not request Android location permission or use device location APIs.
           </p>
           <p>
             The connection to Beefweb uses HTTP without TLS encryption. Depending on the
             network, others with access to its traffic may be able to observe or modify the
-            communication. Use a trusted network and do not expose the Beefweb port directly
-            to the internet.
+            communication, including any credentials sent to the server. Use a trusted network
+            and do not expose the Beefweb port directly to the internet.
+          </p>
+          <p>
+            Server names, addresses, ports, preferences, recent searches, and some cached
+            library information may be saved on your device. If you save server credentials,
+            those credentials are encrypted in device storage; this does not encrypt the
+            connection to your computer.
           </p>
         </section>
 
         <section>
-          <h2>Optional diagnostics in Alpha versions</h2>
+          <h2>Diagnostics in pre-release versions</h2>
           <p>
-            Some Alpha versions may include an optional diagnostics feature. When enabled, it
-            records technical and performance events on the device. Before saving them, the
-            app anonymizes identifiers and replaces addresses and paths with categories; the
-            records may include the app version, outcomes, timings, and redacted error messages.
+            In pre-release versions with diagnostics enabled, the app automatically records
+            technical and performance events on your device while it runs, including action
+            outcomes, timings, and error details. Sending a report to the developer is your
+            choice. Stable releases are normally configured without this diagnostic collection.
+          </p>
+          <p>
+            Before records are saved in the app's diagnostics database, the app redacts known
+            addresses and paths and replaces some identifiers with categories or pseudonymous
+            tokens. Tokens can link related records from the same installation. A report is not
+            necessarily anonymous, particularly when sent from your email address.
           </p>
           <p>
             Records are stored locally in a bounded store. You can clear them in the app
-            settings; when the store reaches its limit, the oldest records are removed first.
-            Sharing them does not delete the local copy.
+            using <strong>Settings</strong> &rsaquo; <strong>Diagnostics</strong> &rsaquo;
+            <strong>Clear collected data</strong>; the app may record new events afterward. When
+            the store reaches its limit, the oldest records are removed first, so the record
+            count can go down. Sharing does not delete the local copy.
           </p>
           <p>
-            The app does not send these diagnostics automatically. If you choose to share them,
-            it opens an email draft with an attachment for you to review and send from your
-            email app. The report is transmitted to the support mailbox only when you send the
-            email. Your email provider may also process and retain the message.
+            The app does not automatically email these reports to the developer. If you choose
+            <strong>Share usage data</strong>, the app opens Android's sharing chooser. If you
+            select an email app, review the recipient and attachment before sending. Your chosen
+            sharing app and email provider may process and retain the information.
+          </p>
+          <p>
+            Diagnostics-enabled builds also write technical events to Android's system log.
+            Unlike the stored report records, these logs may contain local server addresses
+            and file paths. Clearing the app's diagnostics does not clear the system log.
+          </p>
+          <p>
+            If you update from a pre-release build to a stable build, previously stored
+            diagnostics may remain on the device even if the Diagnostics controls are no longer
+            shown. You can remove the app's local data through Android settings, but doing so
+            also deletes its other saved settings and data.
+          </p>
+        </section>
+
+        <section>
+          <h2>Android backups</h2>
+          <p>
+            Depending on your device's backup settings, Android may include app data, such as
+            server settings and saved diagnostics, in your Google account backup or a transfer
+            to another device. Clearing data in the app does not directly delete an existing
+            backup, and a backup may restore older data. Manage backup copies through your
+            device or backup provider's settings.
           </p>
         </section>
 
@@ -194,23 +231,26 @@
           </p>
           <p>
             Purchases are handled through Google Play and are subject to Google's privacy
-            practices. The app does not use its own analytics service or a server of its own
-            to receive telemetry from distributed versions.
+            practices. Google Play may also collect crash and performance information through
+            <a href="https://support.google.com/googleplay/android-developer/answer/9844486">Android vitals</a>
+            when users opt in to sharing device usage and diagnostics. The app does not operate
+            its own server to receive telemetry from distributed versions.
           </p>
         </section>
 
         <section>
           <h2>Retention and requests</h2>
           <p>
-            Diagnostics that remain on the device are kept until you clear them, they are
-            removed when the local limit is reached, or the app data is cleared. Once an email
-            has been sent, the app cannot recall the message or its copies from the sender's,
-            email providers', or other recipients' mailboxes.
+            Local diagnostic records remain until they are cleared or evicted, subject to the
+            backup and restore limitations described above. Once an email has been sent, the
+            app cannot recall the message or copies in the sender's mailbox, email providers,
+            or other recipients' mailboxes.
           </p>
           <p>
-            To ask about or request deletion of a report copy received in the support mailbox,
-            contact us. Requests will be reviewed under applicable law; a request cannot delete
-            copies that remain under the control of other providers or recipients.
+            Support emails and reports received in the support mailbox may remain there until
+            deleted. To request deletion, contact us. We will delete copies we control on request
+            where legally permitted; we cannot delete copies controlled by your email provider or
+            other recipients.
           </p>
           <p>
             Where applicable data protection law gives you rights to access, correct, erase,
