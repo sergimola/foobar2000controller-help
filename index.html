@@ -284,6 +284,24 @@
         margin-bottom: 0;
       }
 
+      .folders {
+        margin: 0 0 1.25rem;
+        padding: 0.9rem 1.1rem;
+        overflow-x: auto;
+        border-radius: 0.3rem;
+        background: var(--signal-soft);
+        color: var(--ink);
+        font-family: "Cascadia Mono", Consolas, ui-monospace, monospace;
+        font-size: 0.86rem;
+        line-height: 1.5;
+      }
+
+      h3 {
+        margin: 1.75rem 0 0.6rem;
+        font-size: 1.1rem;
+        letter-spacing: -0.01em;
+      }
+
       .contact {
         padding: 1.35rem;
         border-radius: 0.35rem;
@@ -432,6 +450,7 @@
         </a>
         <div class="topic-links">
           <a href="#connection">Connection</a>
+          <a href="#albums">Albums</a>
           <a href="#purchases">PRO purchases</a>
           <a href="#report">Report a problem</a>
           <a href="#contact">Contact</a>
@@ -521,6 +540,99 @@
           <p>
             The connection to Beefweb uses HTTP. Keep it on a trusted private network and do not
             expose the Beefweb port directly to the public internet.
+          </p>
+        </section>
+
+        <section id="albums">
+          <h2>How albums are grouped</h2>
+          <p>
+            The <strong>Albums</strong> and <strong>Artists</strong> views are built from the
+            tracks in your library playlist (choose it in <strong>Settings</strong> &rsaquo;
+            <strong>Library source</strong>). The app reads the tags and file locations that
+            foobar2000 reports. It never changes your files or tags.
+          </p>
+          <p>Tracks belong to the same album when both of these match:</p>
+          <ul>
+            <li>
+              <strong>The album title, exactly.</strong> “Abbey Road” and “Abbey Road
+              (Remastered)” are different albums, and so are titles that differ only in
+              spelling or capitalization.
+            </li>
+            <li>
+              <strong>The folder.</strong> Disc subfolders such as <code>CD1</code>,
+              <code>CD2</code> or <code>Disc 2</code> count as their parent folder, so a
+              multi-disc album stays one album.
+            </li>
+          </ul>
+          <p>
+            Grouping uses the folder rather than the artist, so two different albums with the
+            same title, such as two artists’ <em>Greatest Hits</em>, never merge by mistake.
+            When one folder holds tracks with different album artists, the album is shown as
+            <strong>Various Artists</strong>.
+          </p>
+
+          <h3>The same album appears several times</h3>
+          <p>
+            This happens when one album’s tracks are stored in more than one folder. A common
+            cause is a music manager, such as iTunes, that files each song under its own
+            artist:
+          </p>
+          <pre class="folders">Music/Ana Vidal/Summer Hits/02 Song.mp3
+Music/The Coastlines/Summer Hits/11 Song.mp3
+Music/Marco Ruiz/Summer Hits/19 Song.mp3</pre>
+          <p>
+            These are three folders, so the app shows three one-track albums called “Summer
+            Hits”, one per artist. The app can’t safely guess that they belong together: the
+            same layout is used for genuinely different albums that share a title.
+          </p>
+          <p><strong>To combine them</strong>, put the album’s tracks in one folder:</p>
+          <ol>
+            <li>
+              In foobar2000, select all the album’s tracks, right-click and choose
+              <strong>File Operations</strong> &rsaquo; <strong>Move to…</strong>. Pick a single
+              destination folder for the whole album. foobar2000 updates its playlists to the
+              new locations.
+            </li>
+            <li>
+              Optionally, if the tracks have different artists, also set the same
+              <strong>Album Artist</strong> on all of them (right-click &rsaquo;
+              <strong>Properties</strong>), for example <code>Various Artists</code>. Many
+              other players use this tag to keep compilations together.
+            </li>
+            <li>
+              Check that the album title is spelled exactly the same on every track.
+            </li>
+          </ol>
+          <aside class="note">
+            <p>
+              <strong>Back up before moving files.</strong> Moving files also changes where
+              other apps expect to find them, so keep a backup and make sure nothing else, such
+              as a sync tool, depends on the old folders.
+            </p>
+          </aside>
+
+          <h3>An album is split into one-track albums from the same artist</h3>
+          <p>
+            Check the album title on each track. A stray space, a different apostrophe, or an
+            added “(Deluxe)” on one track makes a separate album. Correct the title in
+            foobar2000 with right-click &rsaquo; <strong>Properties</strong>.
+          </p>
+
+          <h3>An album shows the wrong cover, or none</h3>
+          <p>
+            Covers come from foobar2000 on your PC, not from the internet. foobar2000 uses
+            artwork embedded in the file, or an image in the track’s folder, such as
+            <code>cover.jpg</code> or <code>folder.jpg</code>. If unrelated albums share one
+            folder, for example a “Downloads” or “Unsorted” folder, they all show that folder’s
+            image. Move each album into its own folder, or embed the correct cover in its
+            files. If foobar2000 has no artwork for an album, the app shows a music-note
+            placeholder.
+          </p>
+
+          <h3>When changes appear in the app</h3>
+          <p>
+            The app notices library changes and updates the affected albums. If a change
+            doesn’t show up, disconnect and reconnect to your PC to check the library again.
           </p>
         </section>
 
