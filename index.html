@@ -599,6 +599,11 @@
             </li>
           </ul>
           <p>
+            One exception joins folders: a compilation filed under each artist’s own folder
+            (see <a href="#albums-per-artist">below</a>). Tracks without an album tag are
+            collected in one <strong>Unknown Album</strong>.
+          </p>
+          <p>
             The examples below show some files on a PC and what the app shows for them. The
             names are made up.
           </p>
@@ -635,12 +640,14 @@ Music/The Coastlines/Live at the Pier/CD2/01 Encore.mp3</pre>
 
           <p>
             <strong>Two different albums with the same title</strong> stay apart, because
-            they are in different folders:
+            each has its own track 1, track 2 and so on:
           </p>
           <div class="example">
             <div>
               <p class="example-label">Your files</p>
-              <pre class="folders">Music/Ana Vidal/Greatest Hits/…
+              <pre class="folders">Music/Ana Vidal/Greatest Hits/01 First Light.flac
+Music/Ana Vidal/Greatest Hits/…
+Music/Marco Ruiz/Greatest Hits/01 Harbour.flac
 Music/Marco Ruiz/Greatest Hits/…</pre>
             </div>
             <div>
@@ -667,11 +674,10 @@ Music/Compilations/Summer Hits/03 The Coastlines - Dune.mp3</pre>
             </div>
           </div>
 
-          <h3>The same album appears several times</h3>
-          <p>
-            This happens when one album’s tracks are stored in more than one folder. A common
-            cause is a music manager, such as iTunes, that files each song of a compilation
-            under its own artist:
+          <p id="albums-per-artist">
+            <strong>A compilation filed under each artist</strong>, as music managers such as
+            iTunes do, is one album. The album folders have the same name, sit side by side
+            under one music folder, and no two tracks share a track number:
           </p>
           <div class="example">
             <div>
@@ -682,19 +688,53 @@ Music/The Coastlines/Summer Hits/03 Dune.mp3</pre>
             </div>
             <div>
               <p class="example-label">The app shows</p>
-              <pre class="folders shows">Summer Hits · Ana Vidal · 1 track
-Summer Hits · Marco Ruiz · 1 track
-Summer Hits · The Coastlines · 1 track</pre>
+              <pre class="folders shows">Summer Hits · Various Artists · 3 tracks</pre>
             </div>
           </div>
           <p>
-            The app can’t safely guess that these belong together: the
-            <em>Greatest Hits</em> example above has the same layout, and those really are
-            different albums.
+            The album then also appears on each of those artists’ pages.
           </p>
+
           <p>
-            A copy of an album in a second place, such as <code>Music/Night Trains</code> and
-            <code>Backup/Night Trains</code>, also appears twice, once for each folder.
+            <strong>Tracks without an album tag</strong> are collected in one album, wherever
+            they are stored:
+          </p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/Demos/idea.mp3        (no Album tag)
+Downloads/voice memo.m4a    (no Album tag)</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Unknown Album · Various Artists · 2 tracks</pre>
+            </div>
+          </div>
+
+          <h3>The same album appears several times</h3>
+          <p>
+            This happens when one album’s tracks are in more than one folder and the app can’t
+            safely tell they belong together. For example, a copy of an album in a second
+            place appears once for each folder:
+          </p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/Night Trains/01 Platform.flac
+Backup/Night Trains/01 Platform.flac</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Night Trains · Ana Vidal
+Night Trains · Ana Vidal</pre>
+            </div>
+          </div>
+          <p>
+            A compilation filed under each artist also stays split when its folders are named
+            differently (<code>Summer Hits</code> and <code>Summer Hits [2019]</code>), or when
+            two of its tracks share a track number, for example two “track 1”s from different
+            discs without a disc number tag. The app keeps them apart because the
+            <em>Greatest Hits</em> example above looks the same.
           </p>
           <p><strong>To combine them</strong>, put the album’s tracks in one folder:</p>
           <ol>
