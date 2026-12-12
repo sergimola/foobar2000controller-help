@@ -302,6 +302,44 @@
         letter-spacing: -0.01em;
       }
 
+      .example {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+      }
+
+      .example > div {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .example .folders {
+        flex: 1;
+        margin: 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+
+      .example-label {
+        margin: 0 0 0.3rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .folders.shows {
+        background: var(--amber-wash);
+      }
+
+      @media (max-width: 720px) {
+        .example {
+          grid-template-columns: 1fr;
+        }
+      }
+
       .contact {
         padding: 1.35rem;
         border-radius: 0.35rem;
@@ -551,58 +589,134 @@
             <strong>Library source</strong>). The app reads the tags and file locations that
             foobar2000 reports. It never changes your files or tags.
           </p>
-          <p>Tracks belong to the same album when both of these match:</p>
+          <p>Tracks become one album when both of these match:</p>
           <ul>
+            <li><strong>The album title</strong>, letter for letter.</li>
             <li>
-              <strong>The album title, exactly.</strong> “Abbey Road” and “Abbey Road
-              (Remastered)” are different albums, and so are titles that differ only in
-              spelling or capitalization.
-            </li>
-            <li>
-              <strong>The folder.</strong> Disc subfolders such as <code>CD1</code>,
-              <code>CD2</code> or <code>Disc 2</code> count as their parent folder, so a
-              multi-disc album stays one album.
+              <strong>The folder</strong> the files are in. Disc subfolders such as
+              <code>CD1</code>, <code>CD2</code> or <code>Disc 2</code> count as their parent
+              folder.
             </li>
           </ul>
           <p>
-            Grouping uses the folder rather than the artist, so two different albums with the
-            same title, such as two artists’ <em>Greatest Hits</em>, never merge by mistake.
-            When one folder holds tracks with different album artists, the album is shown as
-            <strong>Various Artists</strong>.
+            The examples below show some files on a PC and what the app shows for them. The
+            names are made up.
           </p>
+
+          <h3>Examples that work as expected</h3>
+          <p><strong>A normal album</strong> in its own folder:</p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/Ana Vidal/Night Trains/01 Platform.flac
+Music/Ana Vidal/Night Trains/02 Sleeper.flac
+…
+Music/Ana Vidal/Night Trains/10 Arrival.flac</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Night Trains · Ana Vidal · 10 tracks</pre>
+            </div>
+          </div>
+
+          <p><strong>A two-disc album</strong> stays one album, with “Disc 1” and “Disc 2” headings:</p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/The Coastlines/Live at the Pier/CD1/01 Intro.mp3
+Music/The Coastlines/Live at the Pier/CD1/…
+Music/The Coastlines/Live at the Pier/CD2/01 Encore.mp3</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Live at the Pier · The Coastlines · 24 tracks</pre>
+            </div>
+          </div>
+
+          <p>
+            <strong>Two different albums with the same title</strong> stay apart, because
+            they are in different folders:
+          </p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/Ana Vidal/Greatest Hits/…
+Music/Marco Ruiz/Greatest Hits/…</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Greatest Hits · Ana Vidal
+Greatest Hits · Marco Ruiz</pre>
+            </div>
+          </div>
+
+          <p>
+            <strong>A compilation in one folder</strong> whose tracks have different artists
+            is one album, shown as <strong>Various Artists</strong>:
+          </p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/Compilations/Summer Hits/01 Ana Vidal - Sunburn.mp3
+Music/Compilations/Summer Hits/02 Marco Ruiz - Tide.mp3
+Music/Compilations/Summer Hits/03 The Coastlines - Dune.mp3</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Summer Hits · Various Artists · 3 tracks</pre>
+            </div>
+          </div>
 
           <h3>The same album appears several times</h3>
           <p>
             This happens when one album’s tracks are stored in more than one folder. A common
-            cause is a music manager, such as iTunes, that files each song under its own
-            artist:
+            cause is a music manager, such as iTunes, that files each song of a compilation
+            under its own artist:
           </p>
-          <pre class="folders">Music/Ana Vidal/Summer Hits/02 Song.mp3
-Music/The Coastlines/Summer Hits/11 Song.mp3
-Music/Marco Ruiz/Summer Hits/19 Song.mp3</pre>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Music/Ana Vidal/Summer Hits/01 Sunburn.mp3
+Music/Marco Ruiz/Summer Hits/02 Tide.mp3
+Music/The Coastlines/Summer Hits/03 Dune.mp3</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Summer Hits · Ana Vidal · 1 track
+Summer Hits · Marco Ruiz · 1 track
+Summer Hits · The Coastlines · 1 track</pre>
+            </div>
+          </div>
           <p>
-            These are three folders, so the app shows three one-track albums called “Summer
-            Hits”, one per artist. The app can’t safely guess that they belong together: the
-            same layout is used for genuinely different albums that share a title.
+            The app can’t safely guess that these belong together: the
+            <em>Greatest Hits</em> example above has the same layout, and those really are
+            different albums.
+          </p>
+          <p>
+            A copy of an album in a second place, such as <code>Music/Night Trains</code> and
+            <code>Backup/Night Trains</code>, also appears twice, once for each folder.
           </p>
           <p><strong>To combine them</strong>, put the album’s tracks in one folder:</p>
           <ol>
             <li>
               In foobar2000, select all the album’s tracks, right-click and choose
               <strong>File Operations</strong> &rsaquo; <strong>Move to…</strong>. Pick a single
-              destination folder for the whole album. foobar2000 updates its playlists to the
-              new locations.
+              destination folder for the whole album, for example
+              <code>Music/Compilations/Summer Hits</code>. foobar2000 updates its playlists to
+              the new locations.
             </li>
             <li>
-              Optionally, if the tracks have different artists, also set the same
-              <strong>Album Artist</strong> on all of them (right-click &rsaquo;
-              <strong>Properties</strong>), for example <code>Various Artists</code>. Many
-              other players use this tag to keep compilations together.
-            </li>
-            <li>
-              Check that the album title is spelled exactly the same on every track.
+              Optionally, set the same <strong>Album Artist</strong> on all of them
+              (right-click &rsaquo; <strong>Properties</strong>), for example
+              <code>Various Artists</code>. Many other players use this tag to keep
+              compilations together.
             </li>
           </ol>
+          <p>
+            Afterwards the files match the compilation example above, and the app shows one
+            <em>Summer Hits · Various Artists · 3 tracks</em> album. For a duplicate copy,
+            remove the copy you don’t want from the library playlist.
+          </p>
           <aside class="note">
             <p>
               <strong>Back up before moving files.</strong> Moving files also changes where
@@ -611,22 +725,56 @@ Music/Marco Ruiz/Summer Hits/19 Song.mp3</pre>
             </p>
           </aside>
 
-          <h3>An album is split into one-track albums from the same artist</h3>
+          <h3>One album is split by a different title</h3>
           <p>
-            Check the album title on each track. A stray space, a different apostrophe, or an
-            added “(Deluxe)” on one track makes a separate album. Correct the title in
-            foobar2000 with right-click &rsaquo; <strong>Properties</strong>.
+            Titles must match letter for letter, including capitals and extra words. Here one
+            track has a slightly different title:
+          </p>
+          <div class="example">
+            <div>
+              <p class="example-label">Album tags in one folder</p>
+              <pre class="folders">01 Platform.flac   Album: Night Trains
+02 Sleeper.flac    Album: Night trains
+03 Signal.flac     Album: Night Trains (Deluxe)
+04 Arrival.flac    Album: Night Trains</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Night Trains · 2 tracks
+Night trains · 1 track
+Night Trains (Deluxe) · 1 track</pre>
+            </div>
+          </div>
+          <p>
+            To fix it, in foobar2000 select all the tracks, right-click &rsaquo;
+            <strong>Properties</strong>, and give them the same <strong>Album</strong> value.
           </p>
 
           <h3>An album shows the wrong cover, or none</h3>
           <p>
             Covers come from foobar2000 on your PC, not from the internet. foobar2000 uses
             artwork embedded in the file, or an image in the track’s folder, such as
-            <code>cover.jpg</code> or <code>folder.jpg</code>. If unrelated albums share one
-            folder, for example a “Downloads” or “Unsorted” folder, they all show that folder’s
-            image. Move each album into its own folder, or embed the correct cover in its
-            files. If foobar2000 has no artwork for an album, the app shows a music-note
-            placeholder.
+            <code>cover.jpg</code> or <code>folder.jpg</code>. When unrelated albums share one
+            folder, they share that folder’s image:
+          </p>
+          <div class="example">
+            <div>
+              <p class="example-label">Your files</p>
+              <pre class="folders">Downloads/
+  cover.jpg      (Night Trains cover)
+  Platform.flac  Album: Night Trains
+  Tide.mp3       Album: Summer Hits</pre>
+            </div>
+            <div>
+              <p class="example-label">The app shows</p>
+              <pre class="folders shows">Night Trains · Night Trains cover
+Summer Hits · Night Trains cover too</pre>
+            </div>
+          </div>
+          <p>
+            To fix it, move each album into its own folder with its own cover image, or embed
+            the correct cover in the files. If foobar2000 has no artwork for an album, the app
+            shows a music-note placeholder.
           </p>
 
           <h3>When changes appear in the app</h3>
