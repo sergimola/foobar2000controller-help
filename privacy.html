@@ -130,7 +130,7 @@
 
       <header>
         <h1>Privacy policy</h1>
-        <p class="updated">Last updated: November 28, 2026</p>
+        <p class="updated">Last updated: December 25, 2026</p>
         <p>
           This policy explains how information is handled when you use foobar2000 controller,
           an Android app that controls foobar2000 on your own computer. The app does not play
@@ -235,6 +235,25 @@
             <a href="https://support.google.com/googleplay/android-developer/answer/9844486">Android vitals</a>
             when users opt in to sharing device usage and diagnostics. The app does not operate
             its own server to receive telemetry from distributed versions.
+          </p>
+        </section>
+
+        <section>
+          <h2>PRO purchase availability check</h2>
+          <p>
+            When the app enters the foreground, it attempts an HTTPS request to
+            <code>https://foobar2000controller.com/api/v1/purchases</code> to check
+            whether PRO purchases are available. The request does not include an
+            app or account identifier, purchase details, your computer's address
+            or credentials, or information about your music. The result is saved
+            on your device and used when the app next starts.
+          </p>
+          <p>
+            As with other internet connections, hosting, DNS and network providers
+            can see connection metadata, including your IP address, and may process
+            it under their own policies. This check is not used for analytics,
+            advertising, or determining whether you own PRO. Google Play remains
+            responsible for purchases.
           </p>
         </section>
 
